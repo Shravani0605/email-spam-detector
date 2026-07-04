@@ -1,0 +1,22 @@
+# Virtual environments
+venv/
+.venv/
+**/venv/
+**/.venv/
+
+# Python caching
+__pycache__/
+**/__pycache__/
+*.pyc
+
+# Local databases
+*.db
+backend/spam_detector.db
+
+# Frontend dependencies and builds
+frontend/node_modules/
+frontend/dist/
+
+# OS files
+.DS_Store
+Thumbs.db

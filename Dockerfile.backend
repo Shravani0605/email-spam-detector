@@ -1,0 +1,19 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+# Copy requirements and install
+COPY backend/requirements.txt /app/backend/requirements.txt
+RUN pip install --no-cache-dir -r /app/backend/requirements.txt
+
+# Copy backend source code and saved models
+COPY backend /app/backend
+COPY saved_model /app/saved_model
+
+# Expose Flask port
+EXPOSE 5000
+
+ENV FLASK_APP=backend/app.py
+ENV FLASK_RUN_HOST=0.0.0.0
+
+CMD ["python", "backend/app.py"]
